@@ -1,4 +1,4 @@
 window.SUPABASE_CONFIG = {
-  url: "COLE_AQUI_A_URL_DO_SUPABASE",
-  anonKey: "COLE_AQUI_A_CHAVE_ANON_PUBLIC"
+  url: "https://eciefnripurqnqkupjnu.supabase.co",
+  anonKey: "sb_publishable_6H4X9VkxqGB7IAJ6kmjD0g_oDBmsyUz"
 };
