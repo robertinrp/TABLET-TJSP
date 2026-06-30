@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Selo TJSP Pirituba Roleplay</title>
+  <desc id="desc">Selo institucional estilizado do Tribunal de Justiça para uso no painel.</desc>
+  <rect width="240" height="240" rx="44" fill="#05070c"/>
+  <circle cx="120" cy="120" r="88" fill="#111827" stroke="#3455ff" stroke-width="10"/>
+  <circle cx="120" cy="120" r="68" fill="#0b0f19"/>
+  <path d="M76 145h88v13H76zM87 132h66v10H87zM93 85h54v12H93z" fill="#edf3ff"/>
+  <path d="M120 54 166 78H74z" fill="#3455ff"/>
+  <path d="M90 100h12v28H90zm24 0h12v28h-12zm24 0h12v28h-12z" fill="#3455ff"/>
+  <path d="M73 166h94v10H73z" fill="#3455ff"/>
+  <text x="120" y="203" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#edf3ff">PIRITUBA RP</text>
+</svg>

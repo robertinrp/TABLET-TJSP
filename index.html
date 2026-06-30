@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TJSP Pirituba RP - Painel do Tribunal</title>
+  <meta name="description" content="Painel funcional estilo tablet para o Tribunal de Justiça do Estado de São Paulo em Pirituba Roleplay.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="auth-gate" id="authGate" aria-label="Autenticação">
+    <div class="auth-panel">
+      <img src="assets/logo-tjsp.png" alt="Logo TJSP Pirituba Roleplay" class="auth-logo">
+      <p class="eyebrow">Acesso restrito</p>
+      <h1>TJSP Pirituba RP</h1>
+      <p id="authMessage">Entre com sua conta Google para acessar o painel colaborativo.</p>
+      <button class="primary-button" id="loginGoogle" type="button">Entrar com Google</button>
+    </div>
+  </section>
+
+  <main class="tablet-shell locked" aria-label="Tablet do Tribunal de Justiça">
+    <section class="tablet">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand">
+          <img src="assets/logo-tjsp.png" alt="Logo TJSP Pirituba Roleplay" class="brand-seal">
+          <div>
+            <strong>TJSP</strong>
+            <span>Pirituba RP</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList" aria-label="Módulos">
+          <button class="nav-item active" data-view="dashboard">Início</button>
+          <button class="nav-item" data-view="processos">Processos</button>
+          <button class="nav-item" data-view="alvaras">Alvarás</button>
+          <button class="nav-item" data-view="porte">Porte de arma</button>
+          <button class="nav-item" data-view="cartorio">Cartório</button>
+          <button class="nav-item" data-view="diario">Diário Oficial</button>
+          <button class="nav-item" data-view="estrutura">Estrutura</button>
+          <button class="nav-item" data-view="implantacao">Implantação</button>
+          <button class="nav-item admin-only" data-view="admin" hidden>Administração</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="utility-button" id="exportData" type="button">Exportar JSON</button>
+          <button class="utility-button ghost" id="resetDemo" type="button">Recarregar dados</button>
+        </div>
+      </aside>
+
+      <section class="screen">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Tribunal de Justiça do Estado de São Paulo</p>
+            <h1 id="viewTitle">Painel institucional</h1>
+          </div>
+          <div class="top-actions">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span id="userStatus">Sistema ativo</span>
+            </div>
+            <button class="text-button" id="logoutButton" type="button">Sair</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard" aria-labelledby="viewTitle">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow">Projeto de implantação</p>
+              <h2>Operação jurídica e administrativa em um único tablet.</h2>
+              <p>Gerencie processos, alvarás, autorização para porte, serviços do cartório, publicações oficiais e fases de implantação com dados salvos no banco compartilhado.</p>
+            </div>
+            <img src="assets/logo-tjsp.png" alt="" class="hero-seal">
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Fluxos prioritários</h3>
+              </div>
+              <div class="flow-list">
+                <article>
+                  <strong>Criminal</strong>
+                  <span>Ocorrência -> Polícia -> Ministério Público -> Tribunal -> Audiência -> Sentença</span>
+                </article>
+                <article>
+                  <strong>Cível</strong>
+                  <span>Protocolo -> Distribuição -> Contestação -> Audiência -> Sentença</span>
+                </article>
+                <article>
+                  <strong>Porte de arma</strong>
+                  <span>Advogado -> Cartório -> Hospital -> Ministério Público -> Juiz -> Emissão</span>
+                </article>
+                <article>
+                  <strong>Alvará</strong>
+                  <span>Empresa -> Cartório -> Análise -> Emissão -> Renovação</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Próximas audiências</h3>
+                <button class="text-button" type="button" data-jump="processos">Ver processos</button>
+              </div>
+              <div id="hearingList" class="compact-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="processos">
+          <div class="workspace-grid">
+            <form class="panel form-panel" id="processForm">
+              <h2>Novo processo</h2>
+              <label>Tipo
+                <select name="tipo" required>
+                  <option value="Criminal">Criminal</option>
+                  <option value="Cível">Cível</option>
+                  <option value="Administrativo">Administrativo</option>
+                </select>
+              </label>
+              <label>Parte autora
+                <input name="autor" required placeholder="Nome do cidadão, órgão ou empresa">
+              </label>
+              <label>Parte requerida
+                <input name="reu" required placeholder="Parte contrária">
+              </label>
+              <label>Responsável
+                <input name="responsavel" required placeholder="Juiz, promotor ou servidor">
+              </label>
+              <label>Data da audiência
+                <input name="audiencia" type="datetime-local">
+              </label>
+              <label>Status
+                <select name="status" required>
+                  <option>Protocolado</option>
+                  <option>Em análise</option>
+                  <option>Audiência marcada</option>
+                  <option>Sentenciado</option>
+                  <option>Arquivado</option>
+                </select>
+              </label>
+              <label class="full">Resumo
+                <textarea name="resumo" rows="4" placeholder="Descrição breve do caso"></textarea>
+              </label>
+              <button class="primary-button" type="submit">Cadastrar processo</button>
+            </form>
+            <section class="panel list-panel">
+              <div class="panel-heading">
+                <h2>Processos registrados</h2>
+                <input class="search" id="processSearch" placeholder="Filtrar processos">
+              </div>
+              <div id="processList" class="record-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="alvaras">
+          <div class="workspace-grid">
+            <form class="panel form-panel" id="permitForm">
+              <h2>Novo alvará</h2>
+              <label>Empresa
+                <input name="empresa" required placeholder="Razão social ou nome fantasia">
+              </label>
+              <label>Atividade
+                <input name="atividade" required placeholder="Ex.: restaurante, oficina, transportadora">
+              </label>
+              <label>Responsável
+                <input name="responsavel" required>
+              </label>
+              <label>Validade
+                <input name="validade" type="date" required>
+              </label>
+              <label>Status
+                <select name="status">
+                  <option>Em análise</option>
+                  <option>Emitido</option>
+                  <option>Pendente</option>
+                  <option>Renovação</option>
+                  <option>Indeferido</option>
+                </select>
+              </label>
+              <label class="full">Observações
+                <textarea name="observacoes" rows="4"></textarea>
+              </label>
+              <button class="primary-button" type="submit">Registrar alvará</button>
+            </form>
+            <section class="panel list-panel">
+              <div class="panel-heading">
+                <h2>Controle de alvarás</h2>
+                <button class="text-button" type="button" data-print="permits">Imprimir relatório</button>
+              </div>
+              <div id="permitList" class="record-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="porte">
+          <div class="workspace-grid">
+            <form class="panel form-panel" id="weaponForm">
+              <h2>Solicitação de porte</h2>
+              <label>Solicitante
+                <input name="solicitante" required>
+              </label>
+              <label>Advogado
+                <input name="advogado" required>
+              </label>
+              <label>Exame hospitalar
+                <select name="hospital">
+                  <option>Aguardando</option>
+                  <option>Apto</option>
+                  <option>Inapto</option>
+                </select>
+              </label>
+              <label>Parecer do MP
+                <select name="mp">
+                  <option>Aguardando</option>
+                  <option>Favorável</option>
+                  <option>Desfavorável</option>
+                </select>
+              </label>
+              <label>Decisão
+                <select name="status">
+                  <option>Em tramitação</option>
+                  <option>Autorizado</option>
+                  <option>Negado</option>
+                  <option>Suspenso</option>
+                </select>
+              </label>
+              <label class="full">Justificativa
+                <textarea name="justificativa" rows="4"></textarea>
+              </label>
+              <button class="primary-button" type="submit">Cadastrar solicitação</button>
+            </form>
+            <section class="panel list-panel">
+              <div class="panel-heading">
+                <h2>Autorizações para porte</h2>
+                <button class="text-button" type="button" data-print="weapons">Imprimir relatório</button>
+              </div>
+              <div id="weaponList" class="record-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="cartorio">
+          <div class="workspace-grid">
+            <form class="panel form-panel" id="registryForm">
+              <h2>Atendimento do cartório</h2>
+              <label>Serviço
+                <select name="servico">
+                  <option>Atendimento ao cidadão</option>
+                  <option>Protocolo</option>
+                  <option>Certidão</option>
+                  <option>Mudança de nome</option>
+                  <option>Limpeza de ficha</option>
+                  <option>Arquivamento</option>
+                  <option>Controle de prazo</option>
+                </select>
+              </label>
+              <label>Solicitante
+                <input name="solicitante" required>
+              </label>
+              <label>Servidor responsável
+                <input name="servidor" required>
+              </label>
+              <label>Status
+                <select name="status">
+                  <option>Aberto</option>
+                  <option>Em atendimento</option>
+                  <option>Concluído</option>
+                  <option>Arquivado</option>
+                </select>
+              </label>
+              <label class="full">Detalhes
+                <textarea name="detalhes" rows="4"></textarea>
+              </label>
+              <button class="primary-button" type="submit">Abrir atendimento</button>
+            </form>
+            <section class="panel list-panel">
+              <div class="panel-heading">
+                <h2>Fila do cartório</h2>
+                <button class="text-button" type="button" data-print="registry">Imprimir fila</button>
+              </div>
+              <div id="registryList" class="record-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="diario">
+          <div class="workspace-grid">
+            <form class="panel form-panel" id="journalForm">
+              <h2>Publicar no Diário Oficial</h2>
+              <label>Categoria
+                <select name="categoria">
+                  <option>Nomeação</option>
+                  <option>Portaria</option>
+                  <option>Audiência</option>
+                  <option>Sentença</option>
+                  <option>Alvará</option>
+                  <option>Porte</option>
+                  <option>Edital</option>
+                  <option>Comunicado</option>
+                </select>
+              </label>
+              <label>Título
+                <input name="titulo" required>
+              </label>
+              <label>Responsável pela publicação
+                <input name="responsavel" required>
+              </label>
+              <label class="full">Texto oficial
+                <textarea name="texto" rows="6" required></textarea>
+              </label>
+              <button class="primary-button" type="submit">Publicar</button>
+            </form>
+            <section class="panel list-panel">
+              <div class="panel-heading">
+                <h2>Publicações</h2>
+                <button class="text-button" type="button" data-print="journal">Imprimir diário</button>
+              </div>
+              <div id="journalList" class="journal-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="estrutura">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Estrutura organizacional</h2>
+            </div>
+            <div class="org-chart">
+              <article>
+                <strong>Presidência</strong>
+                <span>Administração geral do Tribunal.</span>
+              </article>
+              <article>
+                <strong>Vice-Presidência</strong>
+                <span>Apoio à Presidência e coordenação de rotinas.</span>
+              </article>
+              <article>
+                <strong>Magistratura</strong>
+                <span>Juízes responsáveis por audiências, decisões e sentenças.</span>
+              </article>
+              <article>
+                <strong>Cartório Judicial</strong>
+                <span>Diretor, escreventes e oficiais de justiça.</span>
+              </article>
+              <article>
+                <strong>Ministério Público</strong>
+                <span>Fiscalização da lei e acusação nos processos.</span>
+              </article>
+              <article>
+                <strong>Defensoria Pública</strong>
+                <span>Assistência jurídica gratuita.</span>
+              </article>
+              <article>
+                <strong>OAB</strong>
+                <span>Representação institucional da advocacia.</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="implantacao">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Fases de implantação</h2>
+              <span class="muted" id="phaseProgress"></span>
+            </div>
+            <div id="phaseList" class="phase-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="admin">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Administração</h2>
+              <input class="search" id="adminSearch" placeholder="Pesquisar usuários">
+            </div>
+            <div id="adminUserList" class="record-list"></div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <template id="recordTemplate">
+    <article class="record">
+      <div class="record-main"></div>
+      <div class="record-actions"></div>
+    </article>
+  </template>
+
+  <script src="supabase-config.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
